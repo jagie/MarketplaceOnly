@@ -10,7 +10,7 @@ Copy each field into the Chrome Web Store Developer Dashboard.
 Store search treats "MarketplaceOnly" as one word, so the tagline repeats "Marketplace" on its own.
 
 **Summary** (132 max). Also from the package: the manifest `description`, shown under the name in search results.
-> Use Facebook just for Marketplace. Hides the Feed, Reels, Groups, Gaming, and notifications, and lands you on Marketplace.
+> Use Facebook just for Marketplace. Hides the Feed, Reels, Groups, notifications, and sponsored listings. Lands you on Marketplace.
 
 **Description**
 > Only on Facebook for Marketplace? MarketplaceOnly turns Facebook into a standalone Marketplace app.
@@ -18,6 +18,7 @@ Store search treats "MarketplaceOnly" as one word, so the tagline repeats "Marke
 > WHAT IT DOES
 > • Opening Facebook lands you on Marketplace
 > • The Feed, Reels and video, Groups, Gaming, and notifications are hidden and can't be reached by accident
+> • Sponsored listings in the Marketplace feed and on listing pages are hidden
 > • Messenger always works, so you can message buyers and sellers
 > • Listings, search, Message Seller, and seller profiles are never touched
 >

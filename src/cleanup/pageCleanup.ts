@@ -3,7 +3,7 @@ import type { Settings } from '@/settings/schema';
 import { loadLocalState, saveLocalState } from '@/settings/store';
 import { PAGE_CLEANUP_ROUTES, RULES } from './rules';
 import { recordPageResult, ruleStatus, type RuleProbe, type RuleStatus } from './status';
-import { HIDE_ATTRIBUTE, PAGE_ATTRIBUTE, buildStylesheet, ruleSelector } from './stylesheet';
+import { HIDE_ATTRIBUTE, MARKETPLACE_ATTRIBUTE, PAGE_ATTRIBUTE, buildStylesheet, ruleSelector } from './stylesheet';
 
 const STYLE_ID = 'marketplaceonly-cleanup';
 /** How long after a page (or in-app navigation) loads before judging rules. */
@@ -49,7 +49,7 @@ export class PageCleanup {
       childList: true,
       subtree: true,
       attributes: true,
-      attributeFilter: [HIDE_ATTRIBUTE, PAGE_ATTRIBUTE],
+      attributeFilter: [HIDE_ATTRIBUTE, PAGE_ATTRIBUTE, MARKETPLACE_ATTRIBUTE],
     });
     this.startPageView();
   }
@@ -61,6 +61,7 @@ export class PageCleanup {
     document.getElementById(STYLE_ID)?.remove();
     document.documentElement.removeAttribute(HIDE_ATTRIBUTE);
     document.documentElement.removeAttribute(PAGE_ATTRIBUTE);
+    document.documentElement.removeAttribute(MARKETPLACE_ATTRIBUTE);
   }
 
   updateSettings(settings: Settings): void {
@@ -101,11 +102,8 @@ export class PageCleanup {
       : '';
     if (root.getAttribute(HIDE_ATTRIBUTE) !== hidden) root.setAttribute(HIDE_ATTRIBUTE, hidden);
 
-    const pageScope = PAGE_CLEANUP_ROUTES.includes(this.route);
-    if (pageScope !== root.hasAttribute(PAGE_ATTRIBUTE)) {
-      if (pageScope) root.setAttribute(PAGE_ATTRIBUTE, '');
-      else root.removeAttribute(PAGE_ATTRIBUTE);
-    }
+    setFlag(root, PAGE_ATTRIBUTE, PAGE_CLEANUP_ROUTES.includes(this.route));
+    setFlag(root, MARKETPLACE_ATTRIBUTE, this.route === 'marketplace');
   }
 
   private onMutations(mutations: MutationRecord[]): void {
@@ -152,6 +150,13 @@ export class PageCleanup {
     }
     await saveLocalState(state);
   }
+}
+
+/** Adds or removes a valueless attribute, touching the DOM only on change. */
+function setFlag(root: HTMLElement, name: string, on: boolean): void {
+  if (on === root.hasAttribute(name)) return;
+  if (on) root.setAttribute(name, '');
+  else root.removeAttribute(name);
 }
 
 function injectStylesheet(): void {

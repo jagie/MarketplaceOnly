@@ -36,7 +36,7 @@ describe('migrate', () => {
       const stored = {
         ...storedCurrent(),
         enabled: false,
-        areas: { feed: true, video: false, groups: true, gaming: false, notifications: true },
+        areas: { feed: true, video: false, groups: true, gaming: false, notifications: true, ads: true },
         showEdgeTab: false,
         trayState: 'collapsed',
       };
@@ -166,19 +166,40 @@ describe('migrate', () => {
 
     it('keeps the other areas and drops the old ids', () => {
       const result = migrate(storedV1(false, false));
-      expect(result.areas).toEqual({ feed: false, video: false, groups: true, gaming: false, notifications: false });
+      expect(result.areas).toEqual({
+        feed: false,
+        video: false,
+        groups: true,
+        gaming: false,
+        notifications: false,
+        ads: false,
+      });
       expect(result.schemaVersion).toBe(2);
     });
 
     it('does not flag Video as new for someone who had seen Reels or Watch', () => {
       const result = migrate(storedV1(false, false));
-      expect(result.newSettings).toEqual([]);
+      expect(result.newSettings).not.toContain('video');
       expect(result.seenSettings).toContain('video');
     });
 
     it('carries a pending "new" badge over to Video', () => {
       const result = migrate({ ...storedV1(false, false), seenSettings: [], newSettings: ['reels'] });
       expect(result.newSettings).toContain('video');
+    });
+  });
+
+  describe('1.1.0: Sponsored listings ships', () => {
+    it('existing users get it hidden by default, flagged new, and the tray opens once', () => {
+      const stored = storedCurrent();
+      const areasBefore = { ...(stored.areas as Record<string, boolean>) };
+      delete areasBefore.ads;
+      const seen = (stored.seenSettings as string[]).filter((id) => id !== 'ads');
+      const result = migrate({ ...stored, areas: { ...areasBefore, groups: true }, trayState: 'collapsed', seenSettings: seen });
+      expect(result.areas.ads).toBe(false);
+      expect(result.areas.groups).toBe(true);
+      expect(result.newSettings).toEqual(['ads']);
+      expect(result.trayState).toBe('open');
     });
   });
 

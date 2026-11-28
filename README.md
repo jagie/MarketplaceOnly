@@ -9,7 +9,7 @@ For Chrome and Firefox. Not affiliated with Meta.
 ## What it does
 
 - **Lands you on Marketplace.** Visiting facebook.com, or any switched-off area such as `/groups/` or `/reel/`, takes you to Marketplace instead. That includes links clicked inside Facebook.
-- **Hides the rest.** Top-bar icons, the notifications bell, and shortcuts to switched-off areas disappear.
+- **Hides the rest.** Top-bar icons, the notifications bell, and shortcuts to switched-off areas disappear, and so do sponsored listings in Marketplace.
 - **Leaves buying and selling alone.** Listings, search, the Message Seller button, Messenger, and seller profiles are never touched.
 - **You're in control.** A small tray on the right edge of Facebook lets you switch each area back on, instantly and without a reload. Click the toolbar icon to open or close it. The same settings are on the Options page.
 - **Tells you when Facebook changes.** If a hiding rule stops finding what it looks for on 3 page loads in a row, the tray says "Couldn't find it" and opens once to let you know.

@@ -15,6 +15,7 @@ export const BREAKAGE_THRESHOLD = 3;
 
 export function isRuleActive(rule: CleanupRule, settings: Settings, route: RouteClass): boolean {
   if (!settings.enabled || settings.areas[rule.area]) return false;
+  if (rule.scope === 'marketplace') return route === 'marketplace';
   return rule.scope === 'global' || PAGE_CLEANUP_ROUTES.includes(route);
 }
 

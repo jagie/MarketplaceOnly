@@ -2,9 +2,18 @@
 
 All notable changes to MarketplaceOnly are recorded here.
 
-## [Unreleased]
+## [1.1.0] - 2026-11-28
 
 ### Added
+- **Sponsored listings** switch (hidden by default): hides ads in the Marketplace feed, search and category results, and the sponsored block in the listing view. Existing users see it with a "New" badge, and the tray opens once to announce it.
+- An ad is only hidden if it has both Facebook's outbound ad link and the ad menu, and contains no listing, listing title, seller info, Message/Send button, or search. A seller's own link in a description is never hidden. This is the single, tested exception to "never hide anything in Marketplace" (see CLAUDE.md).
+- Browser tests on the real captures: all 37 listings stay visible while the 4 feed ads are hidden, the listing view keeps its title, details, seller info, and Message button, and nothing else in Marketplace content is ever hidden in any of the 64 settings combinations.
+
+### Changed
+- Store description mentions sponsored listings.
+- Website, README, store copy, promo images, and the manual checklist cover the new switch.
+
+### Added (between releases; website and launch materials, not in the extension)
 - Website (`site/`), published to GitHub Pages by `.github/workflows/pages.yml`: a one-page overview plus a privacy page. No web fonts, scripts, or tracking.
 - Launch post drafts for Show HN, Reddit, and Product Hunt (`docs/launch/`).
 - Chrome Web Store link on the website, README, and launch posts.

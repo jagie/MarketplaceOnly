@@ -16,6 +16,7 @@ A Chrome + Firefox extension that makes Facebook behave like a standalone Market
 
 ## Guardrails
 - Cleanup must never hide anything inside Marketplace's listing area, listing detail pages, the Message Seller/Send button, Marketplace search, or Messenger. Playwright tests must prove this.
+  - **One exception:** the "Sponsored listings" rule (`ads-marketplace`, the only rule with `insideMainContent`) hides ads in the Marketplace feed and listing view. A block counts as an ad only if it has both Facebook's outbound ad link (`/l.php`) and the ad menu, and no listing link or title; every "contains" guard still applies. A unit test fails if any other rule gets the exception. Don't widen it without the owner's approval.
 - Messenger is never a toggle and works in every settings combination.
 - Never redirect from Marketplace, Messenger, or always-allowed routes (login, checkpoint, 2FA, recovery, settings, privacy, help, OAuth, `/l.php`). Use `location.replace`, not `assign`. Cap redirects per tab.
 - Profiles and Pages are reachable and untouched in v1 (only global nav hiding applies).

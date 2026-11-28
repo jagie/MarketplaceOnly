@@ -15,7 +15,7 @@ const ICON = readFileSync('assets/icon-candidates/tag.svg', 'utf8');
 const NAVY = '#1d3f8f';
 
 /** A static copy of the tray (light mode), matching src/tray/styles.ts. */
-const AREAS = ['Feed', 'Video (Reels & Watch)', 'Groups', 'Gaming', 'Notifications'];
+const AREAS = ['Feed', 'Video (Reels & Watch)', 'Groups', 'Gaming', 'Notifications', 'Sponsored listings'];
 const trayMock = `
   <div class="tray">
     <div class="tray-head"><span class="tag">${ICON}</span><b>MarketplaceOnly</b><span class="x">✕</span></div>

@@ -1,5 +1,5 @@
 import { ROUTE_MAP, type PathPattern } from '@/routes/routeMap';
-import type { AreaId, Settings } from '@/settings/schema';
+import type { PageAreaId, Settings } from '@/settings/schema';
 import { MARKETPLACE_PATH, redirectedAreas } from './policy';
 
 /**
@@ -43,7 +43,7 @@ const EXEMPTION_PRIORITY = 2;
  */
 export function buildNetworkRules(settings: Settings): NetworkRule[] {
   const rules: NetworkRule[] = [];
-  const off = new Set<AreaId>(redirectedAreas(settings));
+  const off = new Set<PageAreaId>(redirectedAreas(settings));
 
   for (const entry of ROUTE_MAP) {
     if (entry.kind !== 'toggleable-area' || !off.has(entry.id)) continue;

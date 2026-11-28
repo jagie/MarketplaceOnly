@@ -17,7 +17,7 @@ export default defineConfig({
     short_name: 'MarketplaceOnly',
     // Shown under the name in Chrome Web Store search results. Max 132 characters.
     description:
-      'Use Facebook just for Marketplace. Hides the Feed, Reels, Groups, Gaming, and notifications, and lands you on Marketplace.',
+      'Use Facebook just for Marketplace. Hides the Feed, Reels, Groups, notifications, and sponsored listings. Lands you on Marketplace.',
     permissions: [
       // storage: saves the user's toggles (synced across their devices) and
       // per-device breakage history. Nothing is sent anywhere.

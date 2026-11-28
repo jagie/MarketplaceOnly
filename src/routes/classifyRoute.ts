@@ -1,4 +1,4 @@
-import type { AreaId } from '@/settings/schema';
+import type { PageAreaId } from '@/settings/schema';
 import {
   FACEBOOK_HOSTS,
   PROFILE_PREFIXES,
@@ -11,7 +11,7 @@ import {
 } from './routeMap';
 
 export type RouteClass =
-  | AreaId
+  | PageAreaId
   | AllowedAreaId
   | 'marketplace'
   | 'messenger'

@@ -26,6 +26,7 @@ Copy each field into addons.mozilla.org → Submit a New Add-on.
 > **What it does**
 > - Opening Facebook lands you on Marketplace
 > - The Feed, Reels and video, Groups, Gaming, and notifications are hidden and can't be reached by accident
+> - Sponsored listings in the Marketplace feed and on listing pages are hidden
 > - Messenger always works, so you can message buyers and sellers
 > - Listings, search, Message Seller, and seller profiles are never touched
 >

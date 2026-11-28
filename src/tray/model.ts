@@ -9,6 +9,7 @@ export const AREA_LABELS: Record<AreaId, string> = {
   groups: 'Groups',
   gaming: 'Gaming',
   notifications: 'Notifications',
+  ads: 'Sponsored listings',
 };
 
 /** Shown next to each area. "Showing" is used instead of "Off" so it can't be misread as the switch. */

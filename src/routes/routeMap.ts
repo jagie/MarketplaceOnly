@@ -1,4 +1,4 @@
-import type { AreaId } from '@/settings/schema';
+import type { PageAreaId } from '@/settings/schema';
 
 /**
  * The single table that says what every Facebook URL is. Both the network
@@ -43,7 +43,7 @@ interface BaseEntry {
 }
 
 export type RouteEntry =
-  | (BaseEntry & { kind: 'toggleable-area'; id: AreaId })
+  | (BaseEntry & { kind: 'toggleable-area'; id: PageAreaId })
   | (BaseEntry & { kind: 'allowed-area'; id: AllowedAreaId })
   | (BaseEntry & { kind: 'marketplace' | 'messenger' | 'always-allowed'; id: string });
 

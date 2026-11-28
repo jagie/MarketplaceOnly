@@ -89,3 +89,27 @@ describe('recordPageResult', () => {
     expect(recordPageResult(before, 'not-on-page', 1)).toBe(before);
   });
 });
+
+describe('sponsored listings: the one exception to the main-content guard', () => {
+  it('only the sponsored-listings rule may hide inside the main content', () => {
+    expect(RULES.filter((r) => r.insideMainContent).map((r) => r.id)).toEqual(['ads-marketplace']);
+  });
+
+  it('runs only on Marketplace pages', () => {
+    const settings = defaultSettings();
+    expect(ruleStatus(rule('ads-marketplace'), settings, 'marketplace', FOUND)).toBe('hidden');
+    for (const route of ['profile-or-page', 'messenger', 'other', 'feed'] as const) {
+      expect(ruleStatus(rule('ads-marketplace'), settings, route, FOUND)).toBe('off');
+    }
+  });
+
+  it('never raises an alarm when a page has no ads', () => {
+    expect(ruleStatus(rule('ads-marketplace'), defaultSettings(), 'marketplace', NOTHING)).toBe('not-on-page');
+  });
+
+  it('is off when the user shows sponsored listings', () => {
+    const settings = defaultSettings();
+    settings.areas.ads = true;
+    expect(ruleStatus(rule('ads-marketplace'), settings, 'marketplace', FOUND)).toBe('off');
+  });
+});

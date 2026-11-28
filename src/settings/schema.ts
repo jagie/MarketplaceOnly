@@ -1,14 +1,22 @@
 /**
- * The areas a user can switch on or off. Each one controls both hiding
+ * Parts of Facebook with their own pages. Each switch controls both hiding
  * (cleanup layer) and redirecting (network rules + in-app navigation).
- *
- * Adding an id here is all it takes to ship a new toggle: migration gives
- * existing users its default and flags it as "new" in the tray.
  *
  * "video" covers Reels and Watch together: Facebook now opens Watch links
  * in the Reels player, so separate switches couldn't work independently.
  */
-export const AREA_IDS = ['feed', 'video', 'groups', 'gaming', 'notifications'] as const;
+export const PAGE_AREA_IDS = ['feed', 'video', 'groups', 'gaming', 'notifications'] as const;
+export type PageAreaId = (typeof PAGE_AREA_IDS)[number];
+
+/**
+ * Every switch in the tray: the page areas, plus "ads" (sponsored listings
+ * inside Marketplace), which is hidden but never redirected because it has
+ * no pages of its own.
+ *
+ * Adding an id here is all it takes to ship a new toggle: migration gives
+ * existing users its default and flags it as "new" in the tray.
+ */
+export const AREA_IDS = [...PAGE_AREA_IDS, 'ads'] as const;
 export type AreaId = (typeof AREA_IDS)[number];
 
 /** Every user-facing setting the tray can flag as "new". */

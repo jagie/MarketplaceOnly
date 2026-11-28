@@ -95,7 +95,7 @@ test('works from the keyboard: tab, Enter, focus moves in, Esc closes', async ()
 
 test('every control has an accessible name', async () => {
   const page = await openMarketplace();
-  for (const name of ['Marketplace only', 'Feed', 'Video (Reels & Watch)', 'Groups', 'Gaming', 'Notifications']) {
+  for (const name of ['Marketplace only', 'Feed', 'Video (Reels & Watch)', 'Groups', 'Gaming', 'Notifications', 'Sponsored listings']) {
     await expect(page.getByRole('switch', { name })).toBeVisible();
   }
   await expect(page.getByRole('dialog', { name: 'MarketplaceOnly' })).toBeVisible();

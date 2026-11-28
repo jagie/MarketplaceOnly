@@ -1,5 +1,5 @@
 import { ROUTE_MAP, type PathPattern } from '@/routes/routeMap';
-import type { AreaId } from '@/settings/schema';
+import type { PageAreaId } from '@/settings/schema';
 
 /** Facebook writes links as "/groups/" or as full URLs; match all forms. */
 const HREF_PREFIXES = ['', 'https://www.facebook.com', 'https://web.facebook.com'];
@@ -11,7 +11,7 @@ const HREF_PREFIXES = ['', 'https://www.facebook.com', 'https://web.facebook.com
  * Matches whole segments: "/groups", "/groups/…", "/groups?…", but never
  * "/groupsforgood" (a username).
  */
-export function areaLinkSelectors(area: AreaId): string[] {
+export function areaLinkSelectors(area: PageAreaId): string[] {
   const selectors: string[] = [];
   for (const entry of ROUTE_MAP) {
     if (entry.kind !== 'toggleable-area' || entry.id !== area) continue;

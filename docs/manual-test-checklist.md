@@ -35,6 +35,16 @@ For each area, repeat the story 1 checks:
 - [ ] **Notifications:** Messenger's unread count stays visible.
 - [ ] Each area, switched on, shows its icon again instantly and stops redirecting.
 
+## 2b. Sponsored listings
+
+- [ ] **Existing install updated to 1.1.0:** the tray opens once, with a "New" badge on **Sponsored listings**.
+- [ ] Sponsored listings is off by default (switch off, status "Hidden" on a Marketplace page that has ads).
+- [ ] Scroll the Marketplace feed: no ads (cards that link to outside websites, usually with a video or a "Shop now"-style button). Every real listing still shows.
+- [ ] Search and category pages: no ads; all real results show.
+- [ ] Open a listing: the sponsored block under "Seller information" is gone; the title, price, details, description, seller info, and **Message** button all show.
+- [ ] A listing whose description contains a link: the link still shows.
+- [ ] Switching Sponsored listings **on** brings the ads back instantly; off hides them again.
+
 ## 3. Messenger always works
 
 In every combination you try (at least: everything off, everything on, master switch off):

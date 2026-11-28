@@ -15,7 +15,7 @@ test.afterAll(async () => {
 test('cleans up the top bar on Marketplace with default settings', async () => {
   const page = await context.newPage();
   await page.goto('https://www.facebook.com/marketplace/');
-  await expect(page.locator('html')).toHaveAttribute(HIDE_ATTRIBUTE, 'feed video groups gaming notifications');
+  await expect(page.locator('html')).toHaveAttribute(HIDE_ATTRIBUTE, 'feed video groups gaming notifications ads');
   await expect(page.locator('[role="banner"] li:has(a[href="/groups/"])')).toBeHidden();
   await expect(page.locator('[role="banner"] li:has(a[href^="/marketplace"])')).toBeVisible();
   await page.close();

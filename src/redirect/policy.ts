@@ -1,11 +1,11 @@
-import { AREA_IDS, type AreaId, type Settings } from '@/settings/schema';
+import { PAGE_AREA_IDS, type PageAreaId, type Settings } from '@/settings/schema';
 import type { RouteClass } from '@/routes/classifyRoute';
 
 /** Where switched-off areas send the user. */
 export const MARKETPLACE_PATH = '/marketplace/';
 
-function isAreaId(route: RouteClass): route is AreaId {
-  return (AREA_IDS as readonly string[]).includes(route);
+function isPageArea(route: RouteClass): route is PageAreaId {
+  return (PAGE_AREA_IDS as readonly string[]).includes(route);
 }
 
 /**
@@ -15,11 +15,11 @@ function isAreaId(route: RouteClass): route is AreaId {
  * always-allowed routes, profiles, and "other" never are.
  */
 export function shouldRedirect(route: RouteClass, settings: Settings): boolean {
-  return settings.enabled && isAreaId(route) && !settings.areas[route];
+  return settings.enabled && isPageArea(route) && !settings.areas[route];
 }
 
 /** Areas that are switched off right now (none when the master switch is off). */
-export function redirectedAreas(settings: Settings): AreaId[] {
+export function redirectedAreas(settings: Settings): PageAreaId[] {
   if (!settings.enabled) return [];
-  return AREA_IDS.filter((id) => !settings.areas[id]);
+  return PAGE_AREA_IDS.filter((id) => !settings.areas[id]);
 }
